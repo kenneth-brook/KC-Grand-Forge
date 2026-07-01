@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+.env
+.env.*
+/vendor/
+/node_modules/
+/storage/logs/*.log
+/storage/cache/*
+!.gitkeep
+/public/assets/img/generated/

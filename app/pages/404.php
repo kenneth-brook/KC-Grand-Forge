@@ -1,0 +1,1 @@
+<section class="section section--top page-hero"><div class="container narrow reveal"><p class="eyebrow">404</p><h1>This page missed the forge.</h1><p class="lead">The page you requested does not exist or has moved.</p><a class="btn btn--primary" href="<?= e(url('/')) ?>">Return home <span>→</span></a></div></section>
