@@ -10,10 +10,23 @@ $services = require app_path('data/services.php');
 $products = require app_path('data/products.php');
 
 $uri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+
+$basePath = parse_url($site['base_url'] ?? '', PHP_URL_PATH) ?: '';
+$basePath = rtrim($basePath, '/');
+
+if ($basePath !== '' && kc_starts_with($uri, $basePath)) {
+    $uri = substr($uri, strlen($basePath)) ?: '/';
+}
+
 $scriptDir = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '')), '/');
-if ($scriptDir && $scriptDir !== '/' && str_starts_with($uri, $scriptDir)) {
+if ($basePath === '' && $scriptDir && $scriptDir !== '/' && kc_starts_with($uri, $scriptDir)) {
     $uri = substr($uri, strlen($scriptDir)) ?: '/';
 }
+
+if ($uri === '/index.php' || $uri === '/public/index.php') {
+    $uri = '/';
+}
+
 $path = '/' . trim($uri, '/');
 $path = $path === '//' ? '/' : $path;
 

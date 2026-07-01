@@ -3,7 +3,8 @@
 return [
     'name' => 'Kennetic Concepts',
     'tagline' => "We don't write software. We forge solutions.",
-    'base_url' => '',
+    // Set to '/kc' while testing at https://365dtm.com/kc/. Change to '' when deployed at the domain root.
+    'base_url' => '/kc',
     'contact_email' => 'hello@kenneticconcepts.com',
     'phone' => '',
     'location' => 'Georgia',

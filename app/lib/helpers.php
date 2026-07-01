@@ -1,5 +1,12 @@
 <?php
 
+if (!function_exists('kc_starts_with')) {
+    function kc_starts_with(string $haystack, string $needle): bool
+    {
+        return $needle === '' || strpos($haystack, $needle) === 0;
+    }
+}
+
 function e(string $value): string
 {
     return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
@@ -34,7 +41,7 @@ function is_active(string $currentPath, string $path): bool
         return $currentPath === '/';
     }
 
-    return str_starts_with($currentPath, rtrim($path, '/'));
+    return kc_starts_with($currentPath, rtrim($path, '/'));
 }
 
 function page_meta(string $title, string $description): array

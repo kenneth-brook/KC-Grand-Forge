@@ -1,7 +1,12 @@
-Options -Indexes
+DirectoryIndex index.php
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    RewriteBase /kc/
+
+    # Keep public assets reachable from /kc/assets/... while source lives in /public/assets/...
+    RewriteRule ^assets/(.*)$ public/assets/$1 [L]
+
     RewriteRule ^public/ - [L]
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
